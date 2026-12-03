@@ -224,5 +224,80 @@ Definir el predicado `pesoTotalUtil/1` que relacione el peso total resultante de
 
 # Ejercicios de Wollok
 
+
+## Ejercicio 1
+Modelar una mascota virtual representada por un objeto bien conocido (`object mascota`) que conoce su nivel de energía (arranca en `50`) y su nivel de hambre (arranca en `20`).
+
+**Comportamiento esperado:**
+- `comer(gramos)`: reduce el hambre en la mitad de los gramos ingeridos (el hambre nunca puede ser menor a `0`) y aumenta la energía en `10`.
+- `jugar(minutos)`: solo puede jugar si tiene más de `30` de energía. Al jugar, pierde `2` puntos de energía por cada minuto jugado y su hambre aumenta en `15`. Si no tiene suficiente energía, no hace nada.
+- `dormir()`: restaura la energía a `100` y aumenta el hambre en `25`.
+- `estaContenta()`: devuelve `true` si su energía es mayor a `70` y su hambre es menor a `30`.
+
+---
+
+## Ejercicio 2
+Modelar un sistema simple de cafetería con los siguientes objetos bien conocidos:
+
+- **`cafetera`**: conoce cuánta agua (en ml, arranca en `1000`) y cuántos gramos de café molido tiene (arranca en `200`).
+  - `tieneInsumosParaUnCafe()`: es verdadero si tiene al menos `200` ml de agua y `15` g de café.
+  - `prepararCafe()`: descuenta `200` ml de agua y `15` g de café. Si no alcanzan los insumos, debe lanzar un error (`self.error("No hay insumos suficientes")`).
+  - `recargar()`: vuelve el agua a `1000` ml y el café a `200` g.
+- **`barista`**: conoce a la `cafetera` con la que trabaja y lleva la cuenta de cuántos cafés sirvió (arranca en `0`).
+  - `servirCafe()`: si la cafetera tiene insumos, le pide que prepare un café y suma `1` a su contador. Si no tiene insumos, primero recarga la cafetera y luego sirve el café.
+
+---
+
+## Ejercicio 3
+Una plataforma de streaming quiere calcular cuánto paga cada usuario por mes según el plan que tiene contratado. Todos los planes entienden el mensaje `costoMensual(usuario)`.
+
+**Planes disponibles (objetos bien conocidos):**
+- `planBasico`: tiene un costo fijo de `$3000`.
+- `planFamiliar`: cuesta `$5000` base, más `$800` por cada perfil adicional que tenga el usuario (si tiene más de `1` perfil).
+- `planEstudiante`: cuesta `$2500` si el usuario tiene menos de `25` años; de lo contrario, cuesta `$4000`.
+
+**Se pide:**
+1. Modelar los tres planes de forma polimórfica.
+2. Modelar al menos dos usuarios (por ejemplo, `ana` y `lucas`) que conozcan su edad, su cantidad de perfiles y su plan actual, y respondan a:
+   - `cuantoPaga()`: devuelve el costo mensual según su plan.
+   - `cambiarPlan(nuevoPlan)`: actualiza el plan del usuario.
+
+---
+
+## Ejercicio 4
+Modelar una tienda online utilizando clases para los productos y un objeto para el carrito.
+
+**Clase `Producto`:**
+- Tiene `nombre`, `precioBase` y si `esImportado` (booleano).
+- `precioFinal()`: si es importado, aplica un recargo del `20%` sobre el precio base; si es nacional, devuelve el precio base sin recargos.
+
+**Objeto `carrito`:**
+- Mantiene una colección de productos agregados (`const productos = []`).
+- `agregar(producto)` y `quitar(producto)`: modifican los productos del carrito.
+- `totalAPagar()`: devuelve la suma de los precios finales de todos los productos.
+- `productosCaros()`: devuelve los productos cuyo precio final supera los `$10000`.
+- `hayAlgunImportado()`: indica si al menos un producto del carrito es importado.
+- `productoMasCaro()`: devuelve el producto con mayor precio final.
+
+---
+
+## Ejercicio 5
+Modelar personajes que combaten en una arena usando distintas armas polimórficas.
+
+**Armas (objetos bien conocidos):**
+- `espada`: otorga `25` puntos de daño base.
+- `arco`: otorga `15` puntos de daño si la distancia al objetivo es mayor a `10` metros, o `5` si es menor o igual a `10`.
+- `bastonMagico`: otorga `10` puntos de daño por cada punto de inteligencia del portador.
+
+**Clase `Guerrero`:**
+- Conoce su `vida` (arranca en `100`), su `inteligencia`, su `arma` actual y si `estaVivo()` (`vida > 0`).
+- `poderDeAtaque(distancia)`: devuelve el daño que aporta su arma a esa distancia.
+- `atacar(otroGuerrero, distancia)`: si está vivo, le resta a `otroGuerrero` tanta vida como su propio poder de ataque (la vida nunca baja de `0`).
+
+**Objeto `arena`:**
+- Conoce una lista de `participantes` (`Guerrero`).
+- `quienesSiguenEnPie()`: devuelve la lista de guerreros que están vivos.
+- `todosTienenPoderMayorA(valor, distancia)`: indica si todos los participantes vivos superan ese poder de ataque.
+
 ## Parcial Objetos "Intensamente"
 [Enunciado](./assets/Parcial-Objetos-Intensamente.pdf)
