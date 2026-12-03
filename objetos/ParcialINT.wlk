@@ -9,11 +9,11 @@ class Persona {
     const property memoriaALargoPlazo = []
 
     method vivirEvento(){
-        const recuerdo = new Recuerdo {
+        const recuerdo = new Recuerdo (
             descripcion = descripcion,
             fecha = new Date(),
             emocion = emocionDominante
-        }
+        )
         recuerdosdelDia.add(recuerdo)
     }
 
@@ -43,8 +43,6 @@ class Persona {
     method niega(recuerdo){
         return emocionDominante.niega(recuerdo)
     }
-
-
 
 }
 
